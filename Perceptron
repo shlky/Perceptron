@@ -1,0 +1,60 @@
+import numpy as np  #importing library
+
+#inputs
+X = [[0,0],[0,1],[1,0],[1,1]]
+
+#outputs
+Y_nand = [0,1,1,0]
+
+#array conversion
+X=np.array(X)
+Y_nand=np.array(Y_nand)
+
+#weights,biases and learning rate
+w1=1
+w2=1
+b=0
+eta=0.1
+epoch=200
+
+
+#perceptron based learning
+for  j in range(epoch):
+  errors=0
+  for i in range(len(X)):
+    z=w1*X[i,0]+w2*X[i,1]+b
+
+    if z>0:
+      y_pred=1
+    else:
+      y_pred=0
+
+    if y_pred!=Y_nand[i]:
+      w1=w1+eta*(Y_nand[i]-y_pred)*X[i,0]
+      w2=w2+eta*(Y_nand[i]-y_pred)*X[i,1]
+      b=b+eta*(Y_nand[i]-y_pred)
+      errors +=1 
+  if errors==0:
+    print("training completed at epoch:",j)
+    break
+print("weights:",w1,w2)
+print("bias:",b)
+
+#test metric
+correct=0
+for i in range(len(X)):
+    z=w1*X[i,0]+w2*X[i,1]+b
+
+    if z>0:
+      y_pred=1
+    else:
+      y_pred=0
+    if y_pred==Y_nand[i]:
+      correct += 1
+    
+      
+accuracy=correct/len(X)*100
+print("accuracy:",accuracy)
+
+
+
